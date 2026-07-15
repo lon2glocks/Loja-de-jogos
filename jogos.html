@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja de Jogos</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#1f1f1f;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    color: red;
+    font-family: 'Times New Roman';
+
+}
+
+input{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    background:#00aa55;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#008844;
+}
+
+.lista{
+    display: grid;
+    grid-template-columns: repeat(4, 220px);
+    justify-content: center;
+    gap: 20px;
+}
+
+.card{
+    width: 220px;
+    background: #333;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.remover{
+    background:red;
+    margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎮 Loja de Jogos</h1>
+
+<input type="text" id="nome" placeholder="Nome do jogo">
+<input type="number" id="preco" placeholder="Preço">
+<input type="text" id="categoria" placeholder="Categoria">
+<input type="text" id="imagem" placeholder="URL da imagem">
+
+<button onclick="adicionarJogo()">Adicionar</button>
+
+<br><br>
+
+<input type="text" id="pesquisa" placeholder="Pesquisar jogo..." onkeyup="pesquisar()">
+
+<h3>Total de Jogos: <span id="total"></span></h3>
+
+<div id="lista" class="lista"></div>
+
+<script>
+
+let jogos = [
+
+{
+    nome:"Assassin's Creed Brotherhood",
+    preco:59.99,
+    categoria:"Ação/Aventura",
+    imagem: "Assassins_Creed_Brotherhood_capa.png"
+},
+
+{
+    nome:"GTA V",
+    preco:149.90,
+    categoria:"Ação",
+    imagem:"https://upload.wikimedia.org/wikipedia/en/a/a5/Grand_Theft_Auto_V.png"
+},
+
+{
+    nome:"Far Cry 4",
+    preco:89.99,
+    categoria:"Ação",
+    imagem:"FC4_KEYART_PACK_FINAL-610x722.jpg"
+},
+
+{
+    nome:"Watch Dogs 2",
+    preco: 402.45 ,
+    categoria:"Ação/Aventura",
+    imagem:"watch_dogs2.jpg"
+},
+ 
+{
+    nome:"Assassin's Creed Black Flag Resynced",
+    preco:299.99,
+    categoria:"Ação/Aventura",
+    imagem:"Assassin's_Creed_Black_Flag_Resynced_capa.jpg"
+},
+
+{
+    nome:"Assassin's Creed Origins",
+    preco:179.99,
+    categoria:"RPG/Ação",
+    imagem:"Assassins_Creed_Origins_capa.png"
+},
+
+{
+    nome:"Tom Clancy's Ghost Recon Wildlands",
+    preco:149.99,
+    categoria:"Tiro/Ação",
+    imagem:"2.jpg"
+},
+
+{
+    nome:"Grand Theft Auto VI: Ultimate Edition",
+    preco:549.90,
+    categoria:"Ação",
+    imagem:"54.jpg",
+    disponivel:"Disponível em 19 de novembro de 2026"
+}
+
+];
+
+function listarJogos(lista = jogos){
+
+    let html = "";
+
+    lista.forEach(function(jogo, indice){
+
+        html += `
+        <div class="card">
+            <img src="${jogo.imagem}">
+            <h2>${jogo.nome}</h2>
+            <p>Categoria: ${jogo.categoria}</p>
+            <p>Preço: R$ ${jogo.preco}</p>
+            <p>${jogo.disponivel ? jogo.disponivel : ""}</p>
+            <button class="remover" onclick="removerJogo(${indice})">Remover</button>
+        </div>
+        `;
+
+    });
+
+    document.getElementById("lista").innerHTML = html;
+    document.getElementById("total").innerHTML = jogos.length;
+
+}
+
+function adicionarJogo(){
+
+    let nome = document.getElementById("nome").value;
+    let preco = document.getElementById("preco").value;
+    let categoria = document.getElementById("categoria").value;
+    let imagem = document.getElementById("imagem").value;
+
+    if(nome=="" || preco=="" || categoria=="" || imagem==""){
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    jogos.push({
+        nome:nome,
+        preco:Number(preco),
+        categoria:categoria,
+        imagem:imagem
+    });
+
+    listarJogos();
+
+    document.getElementById("nome").value="";
+    document.getElementById("preco").value="";
+    document.getElementById("categoria").value="";
+    document.getElementById("imagem").value="";
+
+}
+
+function removerJogo(indice){
+
+    jogos.splice(indice,1);
+    listarJogos();
+
+}
+
+function pesquisar(){
+
+    let texto = document.getElementById("pesquisa").value.toLowerCase();
+
+    let resultado = jogos.filter(function(jogo){
+        return jogo.nome.toLowerCase().includes(texto);
+    });
+
+    listarJogos(resultado);
+
+}
+
+listarJogos();
+
+</script>
+</body>
+</html>
